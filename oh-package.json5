@@ -1,0 +1,7 @@
+{
+  "modelVersion": "6.0.2",
+  "description": "harmonyCPM - MiniCPM on-device inference for HarmonyOS NEXT",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

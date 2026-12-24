@@ -1,0 +1,11 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "harmonyCPM minimal smoke-test app",
+  "main": "",
+  "author": "QtePP",
+  "license": "MIT",
+  "dependencies": {
+    "harmonycpm": "file:../harmonycpm"
+  }
+}

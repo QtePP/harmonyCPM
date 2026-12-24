@@ -1,0 +1,576 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "MiniCPM-V multimodal LLM on-device demo"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "MiniCPM-V multimodal LLM on-device demo"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "MiniCPM-V"
+    },
+    {
+      "name": "permission_internet_reason",
+      "value": "下载多模态模型文件"
+    },
+    {
+      "name": "permission_network_info_reason",
+      "value": "切换 HuggingFace / ModelScope 下载源"
+    },
+    {
+      "name": "permission_background_reason",
+      "value": "保持模型在前台稳定推理"
+    },
+    {
+      "name": "page_title_chat",
+      "value": "MiniCPM-V"
+    },
+    {
+      "name": "page_title_model",
+      "value": "模型管理"
+    },
+    {
+      "name": "input_hint",
+      "value": "请输入问题..."
+    },
+    {
+      "name": "think_toggle",
+      "value": "思考"
+    },
+    {
+      "name": "btn_send",
+      "value": "发送"
+    },
+    {
+      "name": "btn_image",
+      "value": "图片"
+    },
+    {
+      "name": "btn_clear",
+      "value": "清空"
+    },
+    {
+      "name": "btn_model",
+      "value": "模型"
+    },
+    {
+      "name": "btn_stop",
+      "value": "停止生成"
+    },
+    {
+      "name": "btn_download",
+      "value": "下载模型"
+    },
+    {
+      "name": "btn_load",
+      "value": "加载模型"
+    },
+    {
+      "name": "btn_unload",
+      "value": "卸载模型"
+    },
+    {
+      "name": "btn_delete",
+      "value": "删除文件"
+    },
+    {
+      "name": "btn_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "btn_confirm",
+      "value": "确定"
+    },
+    {
+      "name": "btn_reload",
+      "value": "重新加载"
+    },
+    {
+      "name": "btn_downloaded",
+      "value": "已下载"
+    },
+    {
+      "name": "welcome_title",
+      "value": "Welcome to MiniCPM-V"
+    },
+    {
+      "name": "welcome_desc",
+      "value": "让我协助你了解知识、获得灵感、提升效率，我可以进行多轮对话与互动、根据图片给出信息并进一步解读。"
+    },
+    {
+      "name": "suggestion_1",
+      "value": "请描述图片中的内容。"
+    },
+    {
+      "name": "suggestion_2",
+      "value": "Describe the image."
+    },
+    {
+      "name": "welcome_title_text",
+      "value": "Welcome to MiniCPM"
+    },
+    {
+      "name": "welcome_desc_text",
+      "value": "让我协助你了解知识、获得灵感、提升效率，我可以进行多轮对话与互动，回答各类问题。"
+    },
+    {
+      "name": "suggestion_1_text",
+      "value": "帮我写一首关于春天的诗"
+    },
+    {
+      "name": "suggestion_2_text",
+      "value": "用简单的话解释量子计算"
+    },
+    {
+      "name": "status_uninitialized",
+      "value": "未初始化"
+    },
+    {
+      "name": "status_initializing",
+      "value": "正在初始化..."
+    },
+    {
+      "name": "status_initialized",
+      "value": "已初始化，等待加载模型"
+    },
+    {
+      "name": "status_loading",
+      "value": "正在加载模型..."
+    },
+    {
+      "name": "status_ready",
+      "value": "模型已就绪"
+    },
+    {
+      "name": "status_generating",
+      "value": "正在生成..."
+    },
+    {
+      "name": "status_downloading",
+      "value": "正在下载模型..."
+    },
+    {
+      "name": "status_prefilling_image",
+      "value": "正在处理图片..."
+    },
+    {
+      "name": "status_unloading",
+      "value": "正在卸载模型..."
+    },
+    {
+      "name": "status_error",
+      "value": "错误"
+    },
+    {
+      "name": "status_processing_system_prompt",
+      "value": "处理系统提示词..."
+    },
+    {
+      "name": "status_processing_user_prompt",
+      "value": "处理用户输入..."
+    },
+    {
+      "name": "clear_chat",
+      "value": "清空对话"
+    },
+    {
+      "name": "clear_chat_confirm",
+      "value": "确定要清空当前对话历史吗？模型上下文将被重置。"
+    },
+    {
+      "name": "clear_chat_toast",
+      "value": "对话已清空"
+    },
+    {
+      "name": "image_slice_title",
+      "value": "图片切片数"
+    },
+    {
+      "name": "image_slice_label_min",
+      "value": "1\n极速"
+    },
+    {
+      "name": "image_slice_label_max",
+      "value": "9\n最清晰"
+    },
+    {
+      "name": "image_slice_hint",
+      "value": "切片越多，模型能识别的图片细节越清晰；同时图像 token 更多，回答耗时也越长。\n• 1：单张概览（最快，无切图）\n• 9：MiniCPM-V 模型上限（默认，最清晰）"
+    },
+    {
+      "name": "image_slice_apply_toast",
+      "value": "图片切片数已切换为 %d"
+    },
+    {
+      "name": "image_slice_pending_toast",
+      "value": "已保存切片数 %d，下次加载模型时生效"
+    },
+    {
+      "name": "image_slice_saved_toast",
+      "value": "已保存切片数 %d"
+    },
+    {
+      "name": "image_slice_switch_failed",
+      "value": "切换失败: %s"
+    },
+    {
+      "name": "toast_load_model_first",
+      "value": "请先加载模型"
+    },
+    {
+      "name": "toast_empty_input",
+      "value": "请输入文字消息"
+    },
+    {
+      "name": "toast_model_not_ready",
+      "value": "模型未就绪"
+    },
+    {
+      "name": "toast_vision_not_supported",
+      "value": "当前模型不支持图像输入"
+    },
+    {
+      "name": "toast_first_use_downloading",
+      "value": "首次使用，正在下载模型..."
+    },
+    {
+      "name": "toast_model_file_missing",
+      "value": "模型文件不存在"
+    },
+    {
+      "name": "toast_model_load_failed",
+      "value": "模型加载失败: %s"
+    },
+    {
+      "name": "toast_clear_chat_failed",
+      "value": "清空失败: %s"
+    },
+    {
+      "name": "toast_pick_media_failed",
+      "value": "选择媒体失败: %s"
+    },
+    {
+      "name": "toast_image_decode_failed",
+      "value": "图片解码失败: %s"
+    },
+    {
+      "name": "toast_image_process_failed",
+      "value": "图片处理失败: %s"
+    },
+    {
+      "name": "toast_video_extract_failed",
+      "value": "视频抽帧失败: %s"
+    },
+    {
+      "name": "toast_video_process_failed",
+      "value": "视频处理失败: %s"
+    },
+    {
+      "name": "toast_model_selected",
+      "value": "已选择: %s"
+    },
+    {
+      "name": "toast_already_downloaded",
+      "value": "模型文件已存在，无需重复下载"
+    },
+    {
+      "name": "toast_already_loading",
+      "value": "模型正在加载中..."
+    },
+    {
+      "name": "toast_model_not_found",
+      "value": "模型文件不存在，请先下载"
+    },
+    {
+      "name": "toast_model_loaded",
+      "value": "模型加载成功!"
+    },
+    {
+      "name": "toast_load_failed",
+      "value": "加载失败: %s"
+    },
+    {
+      "name": "toast_no_files_to_delete",
+      "value": "没有可删除的文件"
+    },
+    {
+      "name": "toast_delete_failed",
+      "value": "删除失败: %s"
+    },
+    {
+      "name": "toast_download_failed",
+      "value": "下载失败: %s"
+    },
+    {
+      "name": "generation_failed_inline",
+      "value": "生成失败: %s"
+    },
+    {
+      "name": "error_with_detail",
+      "value": "错误: %s"
+    },
+    {
+      "name": "download_complete_status",
+      "value": "下载完成! 请点击加载模型"
+    },
+    {
+      "name": "download_complete_toast",
+      "value": "下载完成!"
+    },
+    {
+      "name": "model_files_deleted",
+      "value": "模型文件已删除"
+    },
+    {
+      "name": "delete_dialog_title",
+      "value": "删除模型文件"
+    },
+    {
+      "name": "delete_dialog_message_prefix",
+      "value": "确定要删除 %s 的模型文件吗？"
+    },
+    {
+      "name": "delete_dialog_message_suffix",
+      "value": "删除后需要重新下载才能使用。"
+    },
+    {
+      "name": "video_only_v46",
+      "value": "视频理解仅在 MiniCPM-V-4.6 上可用，请前往\"模型管理\"切换模型"
+    },
+    {
+      "name": "video_label",
+      "value": "视频"
+    },
+    {
+      "name": "video_frame_info",
+      "value": "%s · 抽帧 %d 张"
+    },
+    {
+      "name": "video_processing_progress",
+      "value": "%s · 处理中 %d/%d"
+    },
+    {
+      "name": "video_preprocessing_done",
+      "value": "%s · 预处理 %ss"
+    },
+    {
+      "name": "thinking_in_progress",
+      "value": "思考中…"
+    },
+    {
+      "name": "thinking_process",
+      "value": "思考过程"
+    },
+    {
+      "name": "model_desc_v4",
+      "value": "轻量级多模态模型，支持图文理解 (4.1B)"
+    },
+    {
+      "name": "model_desc_v46",
+      "value": "新一代多模态模型，支持图文理解 (1.2B)"
+    },
+    {
+      "name": "model_desc_minicpm5",
+      "value": "轻量级纯文本模型 (1B)"
+    },
+    {
+      "name": "model_desc_minicpm5_2b",
+      "value": "纯文本模型 (2B)"
+    },
+    {
+      "name": "model_desc_minicpm5_15b",
+      "value": "Q3_K · 2.5B 激活"
+    },
+    {
+      "name": "source_direct",
+      "value": "直链"
+    },
+    {
+      "name": "download_race_start",
+      "value": "%s 多源 race 启动..."
+    },
+    {
+      "name": "download_all_complete",
+      "value": "所有模型文件下载完成!"
+    },
+    {
+      "name": "download_verifying_existing",
+      "value": "校验已存在的 %s ..."
+    },
+    {
+      "name": "download_file_ready",
+      "value": "%s 已就绪 (MD5 校验通过)"
+    },
+    {
+      "name": "download_race_winner",
+      "value": "[%s] 胜出，开始下载 %s..."
+    },
+    {
+      "name": "download_verifying_md5",
+      "value": "[%s] 校验 %s MD5..."
+    },
+    {
+      "name": "download_md5_failed",
+      "value": "%s MD5 校验失败 (期望 %s, 实际 %s)，文件已删除，请重试"
+    },
+    {
+      "name": "download_file_complete",
+      "value": "%s 下载完成 (%d MB)"
+    },
+    {
+      "name": "download_fetching_file",
+      "value": "[%s] 下载 %s..."
+    },
+    {
+      "name": "download_source_failed",
+      "value": "%s 下载失败"
+    },
+    {
+      "name": "download_source_failed_detail",
+      "value": "%s 下载失败: %s"
+    },
+    {
+      "name": "settings_language",
+      "value": "语言"
+    },
+    {
+      "name": "language_picker_title",
+      "value": "选择语言"
+    },
+    {
+      "name": "system_prompt",
+      "value": "你是一个有用且诚实的AI助手。当用户发送图片时，请仔细观察图片内容并准确回答用户的问题。"
+    },
+    {
+      "name": "permission_microphone_reason",
+      "value": "录制参考音频用于语音克隆"
+    },
+    {
+      "name": "page_title_tts",
+      "value": "语音合成"
+    },
+    {
+      "name": "tts_title_brand",
+      "value": "VoxCPM2"
+    },
+    {
+      "name": "tts_subtitle",
+      "value": "文本转语音 · 语音设计与克隆"
+    },
+    {
+      "name": "model_desc_voxcpm2",
+      "value": "文本转语音模型，支持语音设计与克隆 (~2B)"
+    },
+    {
+      "name": "model_desc_ocr",
+      "value": "OCR 文档解析模型，版面检测 + 文字识别 (~1B)"
+    },
+    {
+      "name": "tts_text_label",
+      "value": "输入文本"
+    },
+    {
+      "name": "tts_voice_design_hint",
+      "value": "Voice Design: (一个温柔的女声用中文说)你好世界\nVoice Cloning: 直接输入要合成的文本，需提供参考音频"
+    },
+    {
+      "name": "tts_cfg_label",
+      "value": "引导强度 (CFG)"
+    },
+    {
+      "name": "tts_steps_label",
+      "value": "推理步数"
+    },
+    {
+      "name": "tts_steps_warning",
+      "value": "步数 > 8 可能很慢"
+    },
+    {
+      "name": "tts_ref_audio_label",
+      "value": "参考音频 (Voice Cloning)"
+    },
+    {
+      "name": "tts_recording_item",
+      "value": "录制"
+    },
+    {
+      "name": "tts_stop_recording_item",
+      "value": "停止录制"
+    },
+    {
+      "name": "tts_recording",
+      "value": "录制的音频"
+    },
+    {
+      "name": "tts_preset_female",
+      "value": "默认女声"
+    },
+    {
+      "name": "tts_preset_male",
+      "value": "默认男声"
+    },
+    {
+      "name": "tts_ref_selected",
+      "value": "已选择参考音频: %s"
+    },
+    {
+      "name": "tts_clear_ref",
+      "value": "清除"
+    },
+    {
+      "name": "tts_generate",
+      "value": "生成语音"
+    },
+    {
+      "name": "tts_generating",
+      "value": "生成中"
+    },
+    {
+      "name": "tts_generation_done",
+      "value": "语音生成完成"
+    },
+    {
+      "name": "tts_output_label",
+      "value": "生成结果"
+    },
+    {
+      "name": "tts_play",
+      "value": "播放"
+    },
+    {
+      "name": "tts_stop",
+      "value": "停止"
+    },
+    {
+      "name": "tts_empty_text",
+      "value": "请输入要合成的文本"
+    },
+    {
+      "name": "tts_no_output",
+      "value": "没有生成的结果"
+    },
+    {
+      "name": "toast_acoustic_file_missing",
+      "value": "声学模型文件未找到，请先下载"
+    },
+    {
+      "name": "toast_record_failed",
+      "value": "录音失败，请检查麦克风权限"
+    },
+    {
+      "name": "toast_mic_permission_denied",
+      "value": "需要麦克风权限才能录音"
+    },
+    {
+      "name": "toast_preset_load_failed",
+      "value": "加载预设音频失败"
+    },
+    {
+      "name": "harmonycpm_module_desc",
+      "value": "harmonyCPM MiniCPM 端侧推理模块"
+    }
+  ]
+}

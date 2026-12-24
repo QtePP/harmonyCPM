@@ -1,0 +1,7 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "harmonyCPM smoke-test app" },
+    { "name": "EntryAbility_desc", "value": "harmonyCPM smoke-test app" },
+    { "name": "EntryAbility_label", "value": "harmonyCPM" }
+  ]
+}

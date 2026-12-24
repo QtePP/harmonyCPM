@@ -1,0 +1,20 @@
+{
+  "module": {
+    "name": "harmonycpm",
+    "type": "har",
+    "description": "$string:harmonycpm_module_desc",
+    "deviceTypes": [
+      "phone",
+      "tablet",
+      "2in1"
+    ],
+    "requestPermissions": [
+      {
+        "name": "ohos.permission.INTERNET"
+      },
+      {
+        "name": "ohos.permission.GET_NETWORK_INFO"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "harmonycpm",
+  "version": "1.0.0",
+  "description": "harmonyCPM - MiniCPM on-device inference HAR for HarmonyOS, with a loopback OpenAI-compatible server on 127.0.0.1:4530",
+  "main": "Index.ets",
+  "author": "QtePP",
+  "license": "MIT",
+  "dependencies": {
+    "libharmonycpm.so": "file:./src/main/cpp/types/libharmonycpm"
+  }
+}

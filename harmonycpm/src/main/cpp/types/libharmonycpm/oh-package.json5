@@ -1,0 +1,6 @@
+{
+  "name": "libharmonycpm.so",
+  "types": "./Index.d.ts",
+  "version": "1.0.0",
+  "description": "Native llama.cpp-omni bindings for harmonyCPM (libharmonycpm.so)"
+}
