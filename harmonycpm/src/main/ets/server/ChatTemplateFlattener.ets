@@ -10,8 +10,9 @@
 //
 // There is no API to inject a previous assistant message, so:
 //   * continuation: if the new request starts with exactly the turns already
-//     in the KV cache (including the assistant reply we generated), only the
-//     new trailing user/tool messages are sent as the next user turn;
+//     in the KV cache (including the assistant reply we generated), and none
+//     of the new trailing turns is an assistant message, only the new trailing
+//     user/tool messages are sent as the next user turn;
 //   * otherwise: fullReset, push the system prompt, and fold the whole
 //     history into one user turn as a labelled transcript.
 
@@ -101,8 +102,9 @@ export function flattenMessages(messages: ChatMessage[], tools: ToolFunctionDef[
     systemPrompt = systemPrompt.length > 0 ? `${systemPrompt}\n\n${toolsText}` : toolsText;
   }
 
-  // Continuation check: committed prefix must match, and the first new turn
-  // must not be an assistant message (we cannot inject assistant text).
+  // Continuation check: committed prefix must match, and none of the new
+  // trailing turns may be an assistant message (we cannot inject assistant text
+  // into the KV cache without rebuilding).
   if (committed !== null && committed.length > 0 && turns.length > committed.length) {
     let prefixOk = true;
     for (let i = 0; i < committed.length; i++) {
@@ -111,19 +113,32 @@ export function flattenMessages(messages: ChatMessage[], tools: ToolFunctionDef[
         break;
       }
     }
-    const tail = turns.slice(committed.length);
-    if (prefixOk && tail[0].role !== 'assistant') {
-      const parts: string[] = [];
+    if (prefixOk) {
+      const tail = turns.slice(committed.length);
+      let hasAssistantInTail = false;
       for (const m of tail) {
-        parts.push(m.role === 'tool' ? renderTurn(m) : m.content);
+        if (m.role === 'assistant') {
+          hasAssistantInTail = true;
+          break;
+        }
       }
-      const plan: FlattenPlan = {
-        rebuild: false,
-        systemPrompt: systemPrompt,
-        userPrompt: parts.join('\n\n'),
-        committed: turns,
-      };
-      return plan;
+      if (!hasAssistantInTail) {
+        const parts: string[] = [];
+        for (const m of tail) {
+          parts.push(m.role === 'tool' ? renderTurn(m) : m.content);
+        }
+        let nextPrompt = parts.join('\n\n');
+        if (nextPrompt.trim().length === 0) {
+          nextPrompt = ' ';
+        }
+        const plan: FlattenPlan = {
+          rebuild: false,
+          systemPrompt: systemPrompt,
+          userPrompt: nextPrompt,
+          committed: turns.slice(),
+        };
+        return plan;
+      }
     }
   }
 
@@ -145,7 +160,7 @@ export function flattenMessages(messages: ChatMessage[], tools: ToolFunctionDef[
     }
     userPrompt = parts.join('\n\n');
   } else if (turns.length === 1) {
-    userPrompt = turns[0].content;
+    userPrompt = turns[0].role === 'tool' ? renderTurn(turns[0]) : turns[0].content;
   } else {
     const history: string[] = [];
     for (let i = 0; i < lastInput; i++) {
@@ -156,7 +171,7 @@ export function flattenMessages(messages: ChatMessage[], tools: ToolFunctionDef[
       out += `Conversation so far:\n${history.join('\n\n')}\n\n`;
     }
     out += lastInput === turns.length - 1 && history.length === 0
-      ? turns[lastInput].content
+      ? (turns[lastInput].role === 'tool' ? renderTurn(turns[lastInput]) : turns[lastInput].content)
       : renderTurn(turns[lastInput]);
     for (let i = lastInput + 1; i < turns.length; i++) {
       out += `\n\n${renderTurn(turns[i])}\nContinue the assistant reply.`;
@@ -170,7 +185,7 @@ export function flattenMessages(messages: ChatMessage[], tools: ToolFunctionDef[
     rebuild: true,
     systemPrompt: systemPrompt,
     userPrompt: userPrompt,
-    committed: turns,
+    committed: turns.slice(),
   };
   return plan;
 }

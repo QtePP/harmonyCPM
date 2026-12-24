@@ -16,3 +16,5 @@ export { flattenMessages } from './src/main/ets/server/ChatTemplateFlattener';
 export type { ChatMessage, ToolFunctionDef, FlattenPlan } from './src/main/ets/server/ChatTemplateFlattener';
 export { parseToolCalls, maybeToolCallPrefix } from './src/main/ets/server/ToolCallParser';
 export type { ParsedToolCall, ToolParseResult } from './src/main/ets/server/ToolCallParser';
+export { buildMemoExtractionPrompt, parseMemoProposals } from './src/main/ets/server/MemoExtractor';
+export type { MemoProposal } from './src/main/ets/server/MemoExtractor';

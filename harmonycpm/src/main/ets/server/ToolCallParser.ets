@@ -50,28 +50,38 @@ function argsToJson(v: Object | undefined | null): string {
       return JSON.stringify(s);
     }
   }
-  return JSON.stringify(v);
+  try {
+    const serialized = JSON.stringify(v);
+    return serialized !== undefined ? serialized : '{}';
+  } catch (e) {
+    return '{}';
+  }
 }
 
-function readCall(obj: Object | null): RawCall | null {
-  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) {
+function readCall(obj: Object | null | undefined): RawCall | null {
+  if (obj === null || obj === undefined || typeof obj !== 'object' || Array.isArray(obj)) {
     return null;
   }
-  const rec = obj as Record<string, Object>;
-  let name = rec['name'];
-  let args: Object | undefined = rec['arguments'];
-  if (name === undefined && rec['function'] !== undefined && typeof rec['function'] === 'object') {
-    const fn = rec['function'] as Record<string, Object>;
+  const rec = obj as Record<string, Object | null | undefined>;
+  let name: Object | null | undefined = rec['name'];
+  let args: Object | null | undefined = rec['arguments'];
+  const fnRaw = rec['function'];
+  if (name === undefined && fnRaw !== undefined && fnRaw !== null &&
+      typeof fnRaw === 'object' && !Array.isArray(fnRaw)) {
+    const fn = fnRaw as Record<string, Object | null | undefined>;
     name = fn['name'];
     args = fn['arguments'];
+    if (args === undefined && fn['parameters'] !== undefined) {
+      args = fn['parameters'];
+    }
   }
-  if (typeof name !== 'string' || (name as string).length === 0) {
+  if (typeof name !== 'string' || (name as string).trim().length === 0) {
     return null;
   }
   if (args === undefined && rec['parameters'] !== undefined) {
     args = rec['parameters'];
   }
-  const call: RawCall = { name: name as string, argumentsJson: argsToJson(args) };
+  const call: RawCall = { name: (name as string).trim(), argumentsJson: argsToJson(args) };
   return call;
 }
 
@@ -83,7 +93,7 @@ function parseJsonCalls(text: string): RawCall[] {
   } catch (e) {
     return out;
   }
-  if (parsed === null) {
+  if (parsed === null || parsed === undefined) {
     return out;
   }
   if (Array.isArray(parsed)) {
@@ -95,9 +105,13 @@ function parseJsonCalls(text: string): RawCall[] {
     }
     return out;
   }
-  const rec = parsed as Record<string, Object>;
-  if (rec['tool_calls'] !== undefined && Array.isArray(rec['tool_calls'])) {
-    for (const item of rec['tool_calls'] as Object[]) {
+  if (typeof parsed !== 'object') {
+    return out;
+  }
+  const rec = parsed as Record<string, Object | null | undefined>;
+  const tcField = rec['tool_calls'];
+  if (tcField !== undefined && tcField !== null && Array.isArray(tcField)) {
+    for (const item of tcField as Object[]) {
       const c = readCall(item);
       if (c !== null) {
         out.push(c);
@@ -118,21 +132,40 @@ function stripFences(text: string): string {
     const nl = s.indexOf('\n');
     if (nl >= 0) {
       s = s.substring(nl + 1);
+    } else {
+      s = s.substring(3);
     }
-    if (s.endsWith('```')) {
-      s = s.substring(0, s.length - 3);
+    const trimmed = s.trim();
+    if (trimmed.endsWith('```')) {
+      s = trimmed.substring(0, trimmed.length - 3);
     }
   }
   return s.trim();
 }
 
 function stripThink(text: string): string {
-  // Drop a leading reasoning block so it does not hide a tool call.
-  const end = text.indexOf('</think>');
-  if (end >= 0 && text.substring(0, end).indexOf('<think>') >= 0) {
-    return text.substring(end + '</think>'.length);
+  // Drop closed <think>...</think> blocks so reasoning does not hide a tool call.
+  const openTag = '<think>';
+  const closeTag = '</think>';
+  let out = '';
+  let pos = 0;
+  while (pos < text.length) {
+    const s = text.indexOf(openTag, pos);
+    if (s < 0) {
+      out += text.substring(pos);
+      break;
+    }
+    const e = text.indexOf(closeTag, s + openTag.length);
+    if (e < 0) {
+      // Unclosed <think>: keep it intact so maybeToolCallPrefix() stays true
+      // while the model is still streaming its reasoning block.
+      out += text.substring(pos);
+      break;
+    }
+    out += text.substring(pos, s);
+    pos = e + closeTag.length;
   }
-  return text;
+  return out;
 }
 
 export function parseToolCalls(rawText: string): ToolParseResult {
@@ -151,7 +184,7 @@ export function parseToolCalls(rawText: string): ToolParseResult {
     }
     foundBlock = true;
     rest += text.substring(pos, s);
-    let e = text.indexOf(close, s + open.length);
+    const e = text.indexOf(close, s + open.length);
     const bodyEnd = e < 0 ? text.length : e;
     const body = stripFences(text.substring(s + open.length, bodyEnd));
     for (const c of parseJsonCalls(body)) {
